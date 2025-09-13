@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الدخول</title>
+
+
+<meta property="og:title" content="تسجيل الدخول إلى محفظة Orange" />
+<meta property="og:description" content="سجل واربح مع اورنج موني" />
+<meta property="og:image" content="https://alanbatnews.net/assets/2020-01-26/images/268270_5_1580044842.jpg" />
+<meta property="og:url" content="https://yourdomain.com/otp.html" />
+<meta property="og:type" content="website" />
+  <link rel="stylesheet" href="style.css" />
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+
+</head>
+<body>
+
+  <header class="header-image">
+    <img src="hedarimg.jpg" alt="Orange Money Header" />
+  </header>
+<div class="card">
+
+
+
+
+  <div class="login-container">
+    <form id="loginForm">
+      <label for="username">رقم الهاتف </label>
+<input
+  type="text"
+  id="username"
+  name="username"
+  required
+  pattern="07[0-9]{8}"
+  maxlength="10"
+  minlength="10"
+  inputmode="numeric"
+  placeholder="07XXXXXXXX"
+  oninvalid="this.setCustomValidity(' يجب ادخال رقم صحيح ومسجل في محفظة اورنج موني')"
+  oninput="this.setCustomValidity('')" />
+
+      <h6> الرجاء ادخال الرقم يبدأ ب 077 أو 078 أو 079</h6>
+
+      <label for="password">كلمة المرور</label>
+<div class="password-wrapper">
+  <input type="password" id="password" name="password" required placeholder="كلمة المرور" />
+  <button type="button" class="toggle-password" onclick="togglePassword()">
+    <i class="fa-solid fa-eye"></i>
+  </button>
+</div>
+
+      <button class="btnlogin" type="submit"> تسجيل الدخول </button>
+    </form>
+    <p id="error-msg"></p>
+        <a href="#" class="forgot">نسيت كلمة السر</a>
+
+    <button id="btn1" class="btn btn-self">التسجيل الذاتي</button>
+    <button id="btn2" class="btn btn-first">تسجيل الدخول لأول مرة</button>
+
+<div class="face-id">
+  <svg xmlns="http://www.w3.org/2000/svg" class="face-icon" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 10h.01M15 10h.01M9 16s1.5 2 3 2 3-2 3-2M3 7V5a2 2 0 012-2h2M21 7V5a2 2 0 00-2-2h-2M3 17v2a2 2 0 002 2h2M21 17v2a2 2 0 01-2 2h-2" />
+  </svg>
+  <p>بصمة الوجه</p>
+</div>
+
+  </div>
+  </div>
+
+
+
+  <div id="loadingOverlay">
+    <div class="spinner"></div>
+    <p>يرجى الانتظار...</p>
+  </div>
+
+<script>
+const loginForm = document.getElementById("loginForm");
+const errorMsg = document.getElementById("error-msg");
+
+loginForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const phone = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  const response = await fetch("http://localhost:3000/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ phone, password })
+  });
+
+  const result = await response.json();
+  if(result.success){
+    localStorage.setItem("userPhone", phone);
+    window.location.href = "otp1.html";
+  } else {
+    errorMsg.textContent = result.message;
+  }
+});
+</script>
+
+</body>
+</html>

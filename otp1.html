@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الدخول</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<style>
+body {
+  font-family: 'Cairo', sans-serif;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; 
+  min-height: 100vh;
+  margin: 0;
+  direction: rtl;
+}
+
+
+.login-container {
+  background: rgb(255, 255, 255);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 0px rgba(0, 0, 0, 0.1);
+  width: 300px;
+  margin-top: -40px;
+}
+
+.header-image {
+  text-align: center;
+  margin-bottom: 15px;
+  width: 100%;
+}
+
+.header-image img {
+    width: 340px;
+  height: auto;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.toggle-password {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 10px;
+  background-color: #a8937c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background-color: #b2795a;
+}
+
+#error-msg {
+  color: red;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.footer {
+  background-color: #fff;
+  padding: 15px;
+  width: 93%;
+  text-align: center;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+  background-color: #000;
+}
+
+.footer-images {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto;
+}
+
+.footer-text {
+  font-weight: bold;
+  color: #f57c00;
+}
+
+.footer-img {
+  width: 100px;
+  height: auto;
+}
+.header-image {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.header-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+.login-container {
+  background: transparent; 
+  padding: 30px;
+  border-radius: 15px; 
+  box-shadow: none; 
+  width: 300px;
+  margin-top: -20px; 
+}
+
+
+input[type="text"],
+input[type="tel"] {
+  border: none;
+  border-bottom: 2px solid #ccc;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  padding: 8px 0;
+  font-size: 16px;
+  transition: border-color 0.3s;
+  border-radius: 0;
+text-align: center;
+}
+
+input[type="text"]:focus,
+input[type="tel"]:focus {
+  border-bottom: 2px solid #f57c00; 
+}
+
+.tel-wrapper {
+  position: relative;
+}
+
+.tel-wrapper .toggle-password {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+}
+h6{
+    margin-top: -8px;
+}
+
+.toggle-password{
+    margin-top: -5px;
+}
+
+h4{
+    font-size: 15px;
+    text-align: center;
+}
+
+#displayPhone{
+    color: #e08d3b;
+}
+    #loadingOverlay {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.95);
+      z-index: 9999;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #555;
+    }
+
+    .spinner {
+      border: 6px solid #f3f3f3;
+      border-top: 6px solid #a8937c;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin-bottom: 15px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+</style>
+<body>
+ <header class="header-image">
+  <img src="hedarimg.jpg" alt="Orange Money Header" />
+</header>
+
+  <div class="login-container">
+<h1> التحقق من رقم الموبايل</h1>
+<h4> تم ارسال رمز التحقق عبر الرسائل القصيرة الى : </h4>
+<h4> يرجى الانتباه انت تقوم بتسجيل دخول جديد الى محفظتك </h4>
+<h4 id="displayPhone" > رقم الهاتف يتغير حسب كل مستخدم</h4>
+    <form id="loginForm">
+      <input
+  type="tel"
+  id="username"
+  name="username"
+  required
+  maxlength="4"
+  minlength="4"
+  inputmode="password"
+  placeholder="ادخل رمز التحقق المكون من 4 ارقام"style="-webkit-text-security: disc;"
+/>
+
+
+      <button type="submit">تسجيل الدخول</button>
+    </form>
+    <p id="error-msg"></p>
+  </div>
+
+ <div id="loadingOverlay">
+    <div class="spinner"></div>
+    <p>يرجى الانتظار...</p>
+  </div>
+<script>
+  const phone = localStorage.getItem("userPhone");
+  if (phone) {
+    document.getElementById("displayPhone").textContent = phone;
+  }
+</script>
+
+<script>
+const otpForm = document.getElementById("otpForm");
+otpForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const code = document.getElementById("code").value.trim();
+  const phone = localStorage.getItem("userPhone");
+
+  const response = await fetch("http://localhost:3000/otp1", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ phone, code })
+  });
+
+  const result = await response.json();
+  if(result.success){
+    window.location.href = "otp2.html";
+  } else {
+    alert(result.message);
+  }
+});
+</script>
+
+
+
+</body>
+</html>

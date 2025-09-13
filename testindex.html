@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>Orange Money Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      width: 360px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: right;
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .logo h1 {
+      font-size: 22px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .logo span {
+      color: orange;
+      font-size: 28px;
+      font-weight: bold;
+      margin-left: 5px;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .forgot {
+      font-size: 13px;
+      color: red;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .btn-login {
+      background: orange;
+      color: white;
+    }
+
+    .btn-self {
+      background: black;
+      color: white;
+    }
+
+    .btn-first {
+      background: #fff;
+      color: black;
+      border: 1px solid #ccc;
+    }
+
+    .face-id {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .face-icon {
+      font-size: 40px;
+      display: block;
+      margin: 10px auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <span>↘</span>
+      <h1>Orange Money</h1>
+    </div>
+
+    <div class="input-group">
+      <label>رقم الهاتف</label>
+      <input type="text" placeholder="079xxxxxxx">
+    </div>
+
+    <div class="input-group">
+      <label>كلمة السر</label>
+      <input type="password" placeholder="•••••••">
+    </div>
+
+    <a href="#" class="forgot">نسيت كلمة السر</a>
+
+    <button class="btn btn-login">تسجيل الدخول</button>
+    <button class="btn btn-self">التسجيل الذاتي</button>
+    <button class="btn btn-first">تسجيل الدخول لأول مرة</button>
+
+    <div class="face-id">
+      <span class="face-icon">😊</span>
+      <p>بصمة الوجه</p>
+    </div>
+  </div>
+</body>
+</html>
